@@ -17,7 +17,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
   - Homepage: one photo, one headline, two actions.
   - Inventory: search, make and price filters, with the rest behind "More filters".
   - Listing page: vehicle, price, photos and condition first.
-  - Gallery: an 8-angle walkaround for the Mazda (drag, swipe, buttons, keys); Exterior, Interior and Condition tabs; full-size lightbox (arrows, swipe, zoom, Escape, focus return); each finding opens its exact photo.
+  - Gallery: an 8-angle walkaround for any seller car with all 8 outside photos (drag, swipe, buttons, keys; no live listing has one since the Mazda sample was removed); Exterior, Interior and Condition tabs; full-size lightbox (arrows, swipe, zoom, Escape, focus return); each finding opens its exact photo.
   - Simulated reserve.
   - Starter cars: no inspection claims and no "below market" claim; photo mismatches flagged (Kicks and CX-30 show placeholders).
 - **Approval and AI art:** every accepted car (demo included) waits for team approval. Approval queues one studio illustration, recording prompt, model, source refs, status and review. The admin can approve, reject or regenerate it. It is labeled "AI-generated illustration" and kept apart from real photos.
@@ -27,7 +27,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
 - `npm run lint` clean · `npx tsc --noEmit` clean · `npx vitest run` **47/47** · `next build` passes.
 - `scripts/acceptance.mjs`, local, real Gemini path:
   - RAV4: **18/18**. Estimate in 6.1 s; $17,000 counter → +$300 within limits; private until approved; a signed-out buyer sees the photos and findings.
-  - Mazda: **17/17**.
+  - Mazda: **17/17** (before the Mazda sample was removed).
 - Keyboard gallery checked in the browser. Phone width (375 px) has no horizontal scroll.
 - Evaluation (`docs/pilot/eval-results.md`), 15 labeled cases:
   - 0 false findings.
@@ -44,7 +44,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
 - **Not verified:** Safari/iPhone camera on a real device, signed-out preview (Vercel protection), real-model run on the preview.
 
 ## Blockers needing a team decision
-1. **AI art works on a free provider (verified 2026-11-30).** Gemini image models have no free quota, so approval now generates the illustration with Cloudflare Workers AI (FLUX.1 [schnell]) on the free plan: 10,000 neurons/day; requests fail instead of billing; Cloudflare doesn't train on or keep the data. Only a text prompt is sent, never photos. Verified locally on the demo Mazda: approve car → image generated and saved (1024×1024 JPEG) → hidden from buyers until the team approved it → signed-out buyer opens it full size, labeled "AI-generated illustration", with all 9 actual photos still first. For the live site, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to Vercel yourself (e.g. `grep CLOUDFLARE_API_TOKEN .env.local | cut -d= -f2- | tr -d '"' | npx vercel env add CLOUDFLARE_API_TOKEN production`, and the same for the account ID and for preview).
+1. **AI art works on a free provider (verified 2026-11-30).** Gemini image models have no free quota, so approval now generates the illustration with Cloudflare Workers AI (FLUX.1 [schnell]) on the free plan: 10,000 neurons/day; requests fail instead of billing; Cloudflare doesn't train on or keep the data. Only a text prompt is sent, never photos. Verified locally on the demo Mazda (since removed) and on production on the RAV4: approve car → image generated and saved (1024×1024 JPEG) → hidden from buyers until the team approved it → signed-out buyer opens it full size, labeled "AI-generated illustration", with all 9 actual photos still first. For the live site, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to Vercel yourself (e.g. `grep CLOUDFLARE_API_TOKEN .env.local | cut -d= -f2- | tr -d '"' | npx vercel env add CLOUDFLARE_API_TOKEN production`, and the same for the account ID and for preview).
 2. **Paid tier vs. sample-car-only public demo** for real seller photos, under the free-tier terms. The alternative is a pilot code with tester consent.
 3. **Preview env vars** (run these yourself; I don't handle keys):
    - `grep GEMINI_API_KEY .env.local | cut -d= -f2- | tr -d '"' | npx vercel env add GEMINI_API_KEY preview`

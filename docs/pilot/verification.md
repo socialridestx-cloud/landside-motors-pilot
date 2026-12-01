@@ -1,3 +1,45 @@
+# Final classroom verification (2026-11-30, after the Mazda cleanup)
+
+- **Released code:** private `420ab69` = public `landside-motors-pilot` `ab00587`. Deployed to production by the owner; later commits change docs only.
+- **URL:** https://landside-motors.vercel.app/ (on the slides and in the run of show).
+- **Only sample vehicle:** the licensed damaged 2017 Toyota RAV4.
+
+| Check (fresh headless Chrome profile, no cookies, `scripts/classroom-check.mjs`) | Result |
+|---|---|
+| Home opens signed out; Sell my car and Browse cars visible; homepage photo is the licensed RAV4 | **Passed** |
+| Sell offers only "Damaged 2017 RAV4"; no Mazda option | **Passed** |
+| Live AI analysis (Google Gemini) reaches the estimate | **Passed**: 7.6 s from Analyze to estimate |
+| Windshield finding → repair estimate $600–$1,200 → −$900; hood → $800–$1,500 → −$1,150; offer $14,950 (sample market data) | **Passed** |
+| Windshield deduction opens its source photo with the damage box | **Passed** |
+| Rear flagged "not photographed"; sample data labeled | **Passed** |
+| Inventory: no Mazda sample listing (the 2021 CX-30 and 2024 CX-90 are starter cars with licensed photos or a placeholder) | **Passed** |
+| Approved RAV4 listing: actual photos, same two findings, no seller ZIP; Condition tab opens the windshield photo | **Passed** |
+| Separately labeled AI illustration opens full size ("AI-generated illustration … Not a photo of this car") | **Passed** |
+| Slide PDF links → `https://landside-motors.vercel.app/` and `/sell`, both 200 | **Passed** |
+| `npx vitest run` 60/60 · typecheck · lint · build, on `420ab69` | **Passed** |
+
+**Mazda sample cleanup:**
+
+| Where | Result |
+|---|---|
+| Old listings `/cars/c_052d690fea9645af`, `/cars/c_4af764bafb444ad3` | **404** |
+| Their AI illustrations `/api/photos/art_c_052d…`, `/api/photos/art_c_4af764…` | **404** |
+| Reports `/api/sell/report/s_679b…`, `/api/sell/report/s_c2f0…` | **404** (`/sell/<id>` shows "Report not found") |
+| `/demo/cx30/*.jpg` and `manifest.json` | **404** |
+| Live database scan (`scripts/remove-owner-car-photos.ts`, preview, matched by tag and image hash) | **0** reports, photos, offers, messages, listings |
+| Older Vercel deployments (12 most recent checked) | **302** to Vercel login, so not publicly reachable. They still contain the files; the owner can delete old deployments in the Vercel dashboard if wanted |
+| Public GitHub repo history (2 older commits) | Still contains the photos. **The owner chose to keep the history** |
+| Google Gemini free tier | Received these photos during earlier analysis runs; Google may retain them under its free-tier terms. Not deletable by us. Cloudflare received text only |
+
+**Still pending (team):**
+- five-minute rehearsal on the classroom computer
+- physical iPhone Safari test
+- 5–10 stakeholder sessions
+- contribution statements
+- AI-use disclosure confirmation
+
+---
+
 # Verification record (2026-11-30)
 
 **Code commit tested:** private `96a1125` on `pilot-photo-evidence`, the same code as public `landside-motors-pilot` main at the release commit, which adds only this record and the docs.
