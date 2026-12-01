@@ -8,7 +8,7 @@ const post = async (p, body) => {
   if (!r.ok) throw new Error(`${p} ${r.status}: ${j.error ?? "error"}`);
   return j;
 };
-for (const set of ["rav4", "cx30"]) {
+for (const set of ["rav4"]) {
   const t0 = Date.now();
   const sub = await post("/api/sell/demo", { set });
   await post("/api/sell/analyze", { submissionId: sub.id });
@@ -18,4 +18,4 @@ for (const set of ["rav4", "cx30"]) {
   console.log(`${set}: ${v.findings.length} finding(s), offer $${v.offer.amount}, ${((Date.now() - t0) / 1000).toFixed(1)} s → listing ${acc.inventoryId} waiting for team approval`);
   console.log(`   seller report: ${BASE}/sell/${sub.id}`);
 }
-console.log(`\nNext: open ${BASE}/admin, click "Approve & list" on both cars, wait about 30 seconds, refresh, look at each AI illustration and click "Approve art" if it matches the car.`);
+console.log(`\nNext: open ${BASE}/admin, click "Approve & list" on the car, wait about 30 seconds, refresh, look at each AI illustration and click "Approve art" if it matches the car.`);

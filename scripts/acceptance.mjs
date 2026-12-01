@@ -1,5 +1,5 @@
 // End-to-end check of the seller → team approval → buyer loop, plus the AI model-preview pipeline.
-// Usage: ADMIN_PASS=... node scripts/acceptance.mjs [baseUrl] [set: rav4|cx30] [counterUsd]
+// Usage: ADMIN_PASS=... node scripts/acceptance.mjs [baseUrl] [set: rav4] [counterUsd]
 const BASE = process.argv[2] || "http://localhost:3310";
 const SET = process.argv[3] || "rav4";
 const COUNTER = Number(process.argv[4] || 0);

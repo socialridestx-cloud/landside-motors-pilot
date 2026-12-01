@@ -2,7 +2,7 @@
 // Usage: node scripts/run-demo.mjs [baseUrl] [demoSet]
 
 const BASE = process.argv[2] || "http://localhost:3300";
-const SET = process.argv[3] || "cx30";
+const SET = process.argv[3] || "rav4";
 const post = async (p, body) => {
   const r = await fetch(BASE + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json();

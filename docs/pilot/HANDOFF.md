@@ -1,5 +1,7 @@
 # Pilot handoff (2026-11-30)
 
+> **Owner rule (2026-11-30): never use photos of the owner's real cars on the website.** The former CX-30 sample set (the owner's car) was removed from the code. Live data made from it is removed with `scripts/remove-owner-car-photos.ts`. The only sample car is the licensed RAV4. Results below that mention the CX-30 were measured before the removal.
+
 Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team login required; AI offline there, see blockers) · Production is unchanged.
 
 ## Shipped
@@ -49,7 +51,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
    - set `ADMIN_PASSCODE` for preview the same way
    - turn off or bypass Vercel Deployment Protection to test the preview signed out
 4. **Approve the RAV4 fixture** (license and content) and confirm the evaluation truth labels.
-5. **Release to production (owner):** from `~/landside-motors` on `pilot-photo-evidence`, run `bash scripts/release-classroom.sh`. It deploys with `--prod`, reloads the starter cars, and creates the RAV4 and CX-30 demo listings. Then in `/admin`, approve both cars, wait about 30 seconds, review each illustration, and approve it. Ask the assistant to verify signed out. The full record is in `docs/pilot/verification.md`.
+5. **Release to production (owner):** for a first release from `~/landside-motors` on `pilot-photo-evidence`, run `bash scripts/release-classroom.sh`. For later code-only releases, run `npx vercel deploy --prod --yes`. It deploys with `--prod`, reloads the starter cars, and creates the RAV4 and CX-30 demo listings. Then in `/admin`, approve both cars, wait about 30 seconds, review each illustration, and approve it. Ask the assistant to verify signed out. The full record is in `docs/pilot/verification.md`.
 
 ## Launch materials (added)
 - `docs/pilot/pilot-kit.md`: recruiting, consent script, 5 tasks, measures and a data sheet. **No pilot results exist yet**; report completed sessions only.

@@ -29,7 +29,6 @@ export default async function Credits() {
           <h2 style={{ fontSize: 22 }}>Sample cars in the sell demo</h2>
           <ul className="small" style={{ color: "var(--bone-2)" }}>
             <li>Damaged 2017 Toyota RAV4 Hybrid: photos by <a href="https://commons.wikimedia.org/wiki/File:2017_Toyota_Rav4_XLE_Hybrid_AWD-I_(36942402422).jpg" target="_blank" rel="noreferrer">Greg Gjerdingen</a>, CC BY 2.0, via Wikimedia Commons. Resized, license plate blurred, metadata removed.</li>
-            <li>Clean 2026 Mazda CX-30: walkaround photos of a Landside fleet car taken by the project team. License plates blurred.</li>
           </ul>
         </section>
         <section className="card stack">

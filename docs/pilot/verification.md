@@ -54,6 +54,8 @@ Deployed by the owner with `scripts/release-classroom.sh` from commit `0a50ecd` 
 
 Observed variability: the AI rated the hood dent 3/5 in some runs and 4/5 in others, so the live offer is **$15,650 or $14,950**. The evidence trail is the same either way. Say "about $15,000" in class.
 
+**Update after release: the owner asked that no photos of their real cars appear on the site.** The CX-30 sample car (the owner's car) was removed in a follow-up commit, and its live listings and reports are removed with `scripts/remove-owner-car-photos.ts`. The Mazda results above were measured before the removal. The classroom demo uses only the licensed RAV4.
+
 **Classroom status: ready for class** on https://landside-motors.vercel.app (commit `0a50ecd`). Every live demo check above passed signed out. The in-person items below are still open.
 
 ## Not yet verified

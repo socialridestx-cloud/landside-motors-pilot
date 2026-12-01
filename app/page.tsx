@@ -15,8 +15,8 @@ export default function Home() {
         </div>
         <figure className="home-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/demo/cx30/front_left.jpg" alt="White 2026 Mazda CX-30 photographed from the front-left corner" fetchPriority="high" />
-          <figcaption className="small muted">Actual photo from our sample walkaround, plate blurred.</figcaption>
+          <img src="/demo/rav4/front_right.jpg" alt="Blue 2017 Toyota RAV4 with a dented hood and shattered windshield" fetchPriority="high" />
+          <figcaption className="small muted">Our sample car: a real damaged RAV4. Photo by Greg Gjerdingen, CC BY 2.0; plate blurred.</figcaption>
         </figure>
       </div>
     </section>

@@ -7,8 +7,8 @@ import { newId, put, savePhoto } from "@/lib/store";
 import { aiMode } from "@/lib/ai/client";
 import { ANGLES, REQUIRED_ANGLES, type Photo, type Submission } from "@/lib/types";
 
-const FIXTURES = ["rav4", "cx30"] as const;
-const Body = z.object({ set: z.enum(FIXTURES).default("cx30"), angles: z.array(z.enum(ANGLES.map((a) => a.id) as [string, ...string[]])).max(16).optional() });
+const FIXTURES = ["rav4"] as const; // licensed photos only; never the owner's own cars
+const Body = z.object({ set: z.enum(FIXTURES).default("rav4"), angles: z.array(z.enum(ANGLES.map((a) => a.id) as [string, ...string[]])).max(16).optional() });
 type Manifest = { id: string; details: { zip: string; year: string; make: string; model: string; mileage: string }; photos: { angle: Photo["angle"]; file: string }[] };
 
 /** Width/height from a baseline or progressive JPEG's SOF marker. */

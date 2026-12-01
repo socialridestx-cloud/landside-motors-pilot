@@ -8,9 +8,9 @@ import { Combo } from "./Combo";
 type Shot = { key: string; angle: AngleId | ""; dataUrl: string; w: number; h: number; source: "file" | "camera" };
 type Step = { key: string; label: string; state: "wait" | "run" | "ok" | "warn" | "err"; note?: string };
 type Config = { uploads: "open" | "code" | "off"; aiMode: "live" | "offline"; provider: string | null; visionModel: string | null };
-type Fixture = { id: "rav4" | "cx30"; label: string; note: string; details: Record<string, string>; credit?: { by: string; license: string; url: string }; photos: { angle: AngleId; file: string }[] };
+type Fixture = { id: "rav4"; label: string; note: string; details: Record<string, string>; credit?: { by: string; license: string; url: string }; photos: { angle: AngleId; file: string }[] };
 
-const FIXTURE_IDS = ["rav4", "cx30"] as const;
+const FIXTURE_IDS = ["rav4"] as const;
 /** Sample cars with a saved, clearly labeled result to fall back on when the AI provider is down. */
 const SAVED_RESULTS: string[] = ["rav4"];
 const FORM_KEY = "lm-sell-form";
@@ -297,9 +297,9 @@ export function SellFlow() {
 
   const samples = (
     <div className="row" style={{ gap: 8 }}>
-      <span className="small muted">No car handy? Try a sample:</span>
+      <span className="small muted">No car handy? Try the sample car:</span>
       {FIXTURE_IDS.map((id) => (
-        <button key={id} className="btn btn-ghost btn-sm" onClick={() => chooseFixture(id)}>{id === "rav4" ? "Damaged 2017 RAV4" : "Clean 2026 CX-30"}</button>
+        <button key={id} className="btn btn-ghost btn-sm" onClick={() => chooseFixture(id)}>Damaged 2017 RAV4</button>
       ))}
     </div>
   );

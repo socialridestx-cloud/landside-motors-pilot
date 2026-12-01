@@ -38,7 +38,7 @@ Secrets (`GEMINI_API_KEY`, `ADMIN_PASSCODE`, `KV_*`) live in Vercel's environmen
 | `lib/market.ts` | Comparable listings (labeled sample data, or MarketCheck with a key) |
 | `lib/store.ts` | Storage: Upstash Redis on Vercel, JSON files locally |
 | `lib/server.ts` | Rate limits, daily caps, upload budget, seller-safe report view |
-| `public/demo/cx30` | Demo car photos (plates blurred, no GPS data) |
+| `public/demo/rav4` | Sample car: licensed photos of a damaged RAV4 (CC BY 2.0, plate blurred, no metadata) and a saved result |
 | `docs/` | Project plan and the team brief |
 
 ## Safety rules for the public site

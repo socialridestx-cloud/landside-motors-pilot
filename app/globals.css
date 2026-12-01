@@ -314,7 +314,7 @@ details.more[open] > summary::before { content: "▾"; }
 .home-copy h1 { font-size: clamp(38px, 6vw, 68px); }
 .home-copy .lede { font-size: 18px; color: var(--bone-2); max-width: 52ch; }
 .home-photo { margin: 0; display: grid; gap: 8px; }
-.home-photo img { width: 100%; max-height: 72vh; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); aspect-ratio: 4 / 5; }
+.home-photo img { width: 100%; max-height: 72vh; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); aspect-ratio: 3 / 2; }
 @media (max-width: 820px) { .home-inner { grid-template-columns: minmax(0, 1fr); } .home-photo img { aspect-ratio: 4 / 3; max-height: none; } }
 .nav .btn { white-space: nowrap; }
 @media (max-width: 520px) { .nav .btn { padding: 9px 12px; font-size: 13.5px; } .brand small { display: none; } }

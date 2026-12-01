@@ -1,6 +1,6 @@
 # Evaluation results (2026-11-30)
 
-Ran 15 labeled cases against http://localhost:3310 with the real Gemini photo review. Labels: visual inspection by Claude, pending team confirmation.
+Ran 15 labeled cases against http://localhost:3310 with the real Gemini photo review. Labels: visual inspection by Claude, pending team confirmation. The CX-30 cases used the owner's own car photos, which have since been removed from the site and repo; the clean-car cases can only be rerun with the owner's local copies.
 
 | Case | Photos | Truth | Priced findings | Needs inspection | False | Missed | Not photographed | Vehicle ID | Mismatch flagged | Time |
 |---|---|---|---|---|---|---|---|---|---|---|
