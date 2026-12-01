@@ -54,6 +54,13 @@ for (let i = 0; i < 30; i++) {
 }
 check("art pipeline finished (ready, or blocked/failed with a reason)", !!art && ["ready", "blocked", "failed"].includes(art.status), `${art?.status}: ${art?.error ?? art?.url}`);
 if (art?.status === "ready") {
+  const pre = await (await fetch(`${BASE}/cars/${carId}`)).text();
+  check("art hidden from buyers before team review", !pre.includes("AI-generated illustration"));
+  if (process.env.ART_REVIEW === "manual") {
+    // A person looks at the image first; approve or reject with /api/admin/art.
+    console.log(`MANUAL REVIEW: open ${BASE}${art.url} then approve via the dashboard (car ${carId})`);
+    process.exit(0);
+  }
   const ok = await call("POST", "/api/admin/art", { carId, action: "approve" }, true);
   check("team approves art", ok.s === 200);
 }
@@ -61,6 +68,10 @@ if (art?.status === "ready") {
 const page = await fetch(`${BASE}/cars/${carId}`);
 const html = await page.text();
 check("signed-out buyer can open the listing", page.status === 200);
+if (art?.status === "ready") {
+  const artRes = await fetch(BASE + art.url);
+  check("saved artwork loads for a signed-out buyer", artRes.status === 200 && /image\//.test(artRes.headers.get("content-type") ?? ""), `${art.model}, ${artRes.headers.get("content-type")}`);
+}
 const photoUrls = [...new Set([...html.matchAll(/\/api\/photos\/p_[a-z0-9]+\.jpg/g)].map((m) => m[0]))];
 const photoOk = (await Promise.all(photoUrls.map((u) => fetch(BASE + u).then((r) => r.status)))).every((s) => s === 200);
 check("actual photos load for the buyer", photoUrls.length > 0 && photoOk, `${photoUrls.length} photo urls`);
