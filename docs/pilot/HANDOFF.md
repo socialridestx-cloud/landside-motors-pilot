@@ -42,7 +42,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
 - **Not verified:** Safari/iPhone camera on a real device, signed-out preview (Vercel protection), real-model run on the preview.
 
 ## Blockers needing a team decision
-1. **AI art is blocked.** All Gemini image models return HTTP 429 (no free-tier quota). Generating art needs a paid Gemini tier. There is no pre-generated demo asset.
+1. **AI art: blocked, by decision (2026-11-30).** The team won't pay for image generation. All four Gemini image models the key lists return HTTP 429 (no free-tier quota), and a Gemini app subscription doesn't add API quota. The pipeline stays wired and tested: approval records the art as "blocked" with the reason, buyers see no illustration, and listings work normally. Don't present AI art as working. It starts working without code changes if billing is ever enabled on the API key's project. There is no pre-generated demo asset.
 2. **Paid tier vs. sample-car-only public demo** for real seller photos, under the free-tier terms. The alternative is a pilot code with tester consent.
 3. **Preview env vars** (run these yourself; I don't handle keys):
    - `grep GEMINI_API_KEY .env.local | cut -d= -f2- | tr -d '"' | npx vercel env add GEMINI_API_KEY preview`
