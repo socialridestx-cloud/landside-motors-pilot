@@ -101,3 +101,48 @@ describe("AI model-preview pipeline wiring", () => {
     expect(art.url).not.toBe(first);
   });
 });
+
+describe("Cloudflare Workers AI provider (free plan)", () => {
+  it("is used first when configured, sends only the text prompt, and saves the returned image", async () => {
+    vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "acct-test");
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", "token-test");
+    const calls: { url: string; body: string }[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      calls.push({ url: String(url), body: String(init.body) });
+      return new Response(JSON.stringify({ success: true, result: { image: PNG_1PX } }), { headers: { "Content-Type": "application/json" } });
+    }));
+    provider.generateContent.mockReset();
+    const car = await reviewCar();
+    const { POST: approve } = await import("../app/api/admin/approve/route");
+    await approve(post({ carId: car.id }));
+    await runAfter();
+    const art = (await store.get<import("../lib/types").InventoryCar>("inventory", car.id))!.art!;
+    expect(art.status).toBe("ready");
+    expect(art.model).toBe("cloudflare:@cf/black-forest-labs/flux-1-schnell");
+    expect(art.sourceRefs).toEqual([]);
+    expect(calls[0].url).toBe("https://api.cloudflare.com/client/v4/accounts/acct-test/ai/run/@cf/black-forest-labs/flux-1-schnell");
+    const body = JSON.parse(calls[0].body);
+    expect(Object.keys(body).sort()).toEqual(["prompt", "steps"]); // no image fields
+    expect(body.prompt).toMatch(/2026 Mazda CX-30 Select in white/);
+    expect(provider.generateContent).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("a used-up free allowance is reported as blocked and the listing stays live", async () => {
+    vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "acct-test");
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", "token-test");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ success: false, errors: [{ message: "you have used up your daily free allocation of 10,000 neurons" }] }), { status: 429, headers: { "Content-Type": "application/json" } })));
+    provider.generateContent.mockReset().mockRejectedValue(Object.assign(new Error("quota"), { status: 429 }));
+    const car = await reviewCar();
+    const { POST: approve } = await import("../app/api/admin/approve/route");
+    await approve(post({ carId: car.id }));
+    await runAfter();
+    const c = (await store.get<import("../lib/types").InventoryCar>("inventory", car.id))!;
+    expect(c.status).toBe("available");
+    expect(c.art?.status).toBe("blocked");
+    expect(c.art?.error).toMatch(/resets at 00:00 UTC/);
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+});
