@@ -1,0 +1,12 @@
+{
+ "id": "rav4",
+ "label": "Damaged 2017 Toyota RAV4 Hybrid (2 photos)",
+ "details": { "zip": "75235", "year": "2017", "make": "Toyota", "model": "RAV4", "mileage": "61000", "vin": "" },
+ "note": "Licensed photos of a real deer-strike RAV4 (front and front-right). License plate blurred, metadata removed. Mileage and ZIP are demo values. The rear and driver side were not photographed.",
+ "credit": { "by": "Greg Gjerdingen", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Rav4_XLE_Hybrid_AWD-I_(36942402422).jpg", "url2": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Rav4_XLE_Hybrid_AWD-I_(36942379162).jpg" },
+ "approval": "pending team approval",
+ "photos": [
+  { "angle": "front_right", "file": "front_right.jpg" },
+  { "angle": "front", "file": "front.jpg" }
+ ]
+}

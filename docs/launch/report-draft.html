@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Landside Motors — project report (draft)</title>
+<style>
+  @page { size: Letter; margin: 1in; }
+  body { font: 12pt/2 "Times New Roman", Times, serif; color: #000; margin: 0; }
+  h1 { font-size: 14pt; text-align: center; margin: 0; line-height: 2; }
+  h2 { font-size: 12pt; margin: 0; line-height: 2; }
+  p { margin: 0; text-indent: 0.5in; }
+  p.ni { text-indent: 0; }
+  .center { text-align: center; text-indent: 0; }
+  .todo { background: #fff3cd; }
+  .appendix { page-break-before: always; line-height: 1.5; }
+  .appendix p { text-indent: 0; margin-bottom: 8pt; }
+  .appendix img { width: 100%; border: 1px solid #999; margin: 6pt 0; }
+  table { border-collapse: collapse; width: 100%; line-height: 1.4; font-size: 11pt; }
+  td, th { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  a { color: #000; }
+</style>
+</head>
+<body>
+<h1>Landside Motors: Photo Evidence Behind a Used-Car Offer</h1>
+<p class="center">[Team name] · [Course] · [Date] · Live product: <a href="https://landside-motors.vercel.app">https://landside-motors.vercel.app</a></p>
+
+<h2>1. Problem and business logic</h2>
+<p>A Dallas-area owner who sells a used car to a dealer usually gets a single number. Instant-offer sites and trade-in desks rarely show which condition problems lowered it or by how much, so the seller cannot tell a fair deduction from a negotiating tactic before visiting. Buyers face the mirror problem: listings show attractive photos but rarely tie each known defect to a picture. Our primary user is the owner selling a used car who wants to understand the offer before visiting a dealer; the secondary user is a buyer who wants to see the car's condition before visiting.</p>
+<p>Our hypothesis is that if every price adjustment is linked to a photo, a visible finding and a repair estimate, sellers can explain why their offer changed, and buyers can find the same evidence on the listing. For the dealer this lowers the cost of a first appraisal, reduces surprises at inspection, and turns the condition report it already pays for into listing content. We treat this as a hypothesis to test with users, not a proven advantage.</p>
+
+<h2>2. The solution</h2>
+<p>The core experience is photo, finding, repair estimate, offer. A seller picks the year, make and model from a catalog built from NHTSA vehicle data (or looks up a VIN), enters ZIP code and mileage, and adds two or three photos: a front corner, the opposite rear corner, and a close-up of known damage. A full eight-angle walkaround remains available for a fuller assessment. Photos stay on the device until the seller presses Analyze; a short notice at that button explains that Google's Gemini model receives them, why, and how long copies are kept.</p>
+<p>The result answers three questions at once. What is my estimated offer? What changed it? Each repair line opens the exact photo and box it came from, with its repair range. What still needs checking? Sides that were not photographed are listed and never treated as undamaged, uncertain findings are marked "Needs inspection" and are not priced, and mechanical condition and open recalls are left to the in-person inspection. Sellers can flag a finding they disagree with. After the team approves the purchase, the buyer's listing shows the same findings on the same photos, without the seller's personal details.</p>
+<p>We split the work deliberately between generative AI and conventional code. GenAI interprets what is visible in photos and explains structured evidence in plain language. Code handles VIN lookup, vehicle selection, comparable-listing matching, pricing and negotiation limits. The model never sets a price: repair ranges come from a fixed cost table, the offer from a deterministic formula, and every dollar amount in a generated sentence is checked against the computed values before it is shown. In the negotiation chat the model classifies the seller's message and writes the reply, but code chooses the number (at most $400 per step, four counters, a ceiling never sent to the browser). Because the demo has no paid market-data feed, comparable listings are generated sample data and are labeled as such everywhere they appear, including the negotiation replies.</p>
+
+<h2>3. Functionality and evaluation</h2>
+<p>The product is live at the public link above and runs on free tiers (Vercel hosting, Upstash Redis, the Gemini API free tier, NHTSA's public APIs). Automated checks cover the release-critical behavior: 47 regression tests (no camera, picker or upload before a user action; camera denial falls back to the file picker; vehicle selections reset correctly; unseen sides are never "clear"; sample labels; approval before publication; and pricing and negotiation limits under oversized counters, invalid model replies and provider failures). An end-to-end script runs the full seller-to-buyer loop on the real model path; it passed all checks for both sample cars.</p>
+<p>We evaluated the photo review on 15 labeled cases built from two vehicles: a clean 2026 Mazda CX-30 photographed by the team and a 2017 Toyota RAV4 with a dented hood and shattered windshield (licensed photos). Cases varied the photo set (2, 3 or 9 photos), quality (blur, glare), coverage, and the seller's claimed vehicle. The review produced no false damage findings. It found 10 of 12 labeled damage items; the two misses were in a deliberately blurred set, which the system marked unreadable and sent to a person instead of reporting the car as clean. All 15 price adjustments were traceable to a photo and repair estimate, both wrong make/model entries were flagged, and a photo of a different car mixed into a set was caught. The median time from photos to estimate was about six seconds. On the clean car, the two-photo path covered all four sides with the same result as the nine-photo walkaround, which supports making the short path the default; with only two vehicles this is early evidence.</p>
+<p class="todo">[Pilot: add completed results only. With n testers: how many reached an estimate unaided, median time, photos and taps on the photo step, how many explained the change correctly, and how many found the buyer evidence. Report counts, e.g. "4 of 6".]</p>
+
+<h2>4. Limits and next steps</h2>
+<p>The evaluation covers two vehicles, labels were set by the team, and the photo review only covers visible cosmetic condition. Market prices are sample data, so the dollar figures demonstrate the method rather than real Dallas prices. On the free Gemini tier, Google may keep and review submitted images, so the public demo uses team-approved sample cars; real seller uploads need a pilot code or a paid tier. Next we would add more labeled vehicles toward the planned 30 cases, connect a licensed listings feed with completed-sale prices, verify the repair-cost table with local shops, and complete the user pilot.</p>
+
+<div class="appendix">
+  <h2>Appendix (not counted toward the page limit)</h2>
+  <p><b>Product link:</b> <a href="https://landside-motors.vercel.app">https://landside-motors.vercel.app</a></p>
+  <p><b>Screenshots.</b> Seller result (offer, what changed it, what still needs checking):</p>
+  <img src="img/report.png" alt="Seller result page">
+  <p>Buyer listing with the same findings:</p>
+  <img src="img/listing.png" alt="Buyer listing page">
+  <p><b>References.</b> NHTSA vPIC and Recalls APIs (vpic.nhtsa.dot.gov, api.nhtsa.gov). Google AI Studio, Gemini API Additional Terms of Service, effective March 23, 2026. RAV4 photos: Greg Gjerdingen, CC BY 2.0, via Wikimedia Commons. Starter-inventory model photos: Wikimedia Commons (credited on the site's Credits page).</p>
+  <p><b>AI-use disclosure.</b> The product uses Google Gemini for photo review, explanations, negotiation wording and the help assistant. The team used Claude (Anthropic) as a coding assistant to implement and test the website, the evaluation scripts and drafts of these materials; the team reviewed and edited the output. <span class="todo">[Team: confirm or adjust this statement.]</span></p>
+  <p><b>Contribution statements.</b> <span class="todo">[One factual statement per team member, written by that member. Do not list work a member did not do.]</span></p>
+  <table>
+    <tr><th>Team member</th><th>Contribution</th></tr>
+    <tr><td>[Name]</td><td class="todo">[What this person did]</td></tr>
+    <tr><td>[Name]</td><td class="todo">[What this person did]</td></tr>
+    <tr><td>[Name]</td><td class="todo">[What this person did]</td></tr>
+  </table>
+</div>
+</body>
+</html>

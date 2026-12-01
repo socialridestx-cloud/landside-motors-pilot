@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Landside Motors — 3 slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Mona+Sans:wght@700;800&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --ink: #101216; --mute: #5d6068; --line: #e4e1da; --amber: #c96f0a; --amber-bg: #fff3e2; --go: #17804a; --stop: #c2372b; --info: #2d5fb8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 20px/1.38 "Geist", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in 0.45in; display: grid; grid-template-rows: auto 1fr auto; gap: 0.25in; page-break-after: always; overflow: hidden; }
+  .slide:last-child { page-break-after: auto; }
+  .eyebrow { font: 600 15px/1 "Geist Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+  h1 { font: 800 46px/1.05 "Mona Sans", Arial, sans-serif; letter-spacing: -0.02em; margin: 10px 0 0; }
+  h2 { font: 700 26px/1.2 "Mona Sans", Arial, sans-serif; margin: 0 0 8px; }
+  p { margin: 0; }
+  .muted { color: var(--mute); }
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; font-size: 16px; color: var(--mute); }
+  .foot a, a.url { color: var(--amber); font-weight: 600; text-decoration: none; }
+  .cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.45in; align-items: start; min-height: 0; }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+  .big-url { font: 700 30px/1.2 "Geist Mono", monospace; color: var(--amber); text-decoration: none; display: inline-block; padding: 12px 18px; border: 2px solid var(--amber); border-radius: 14px; background: var(--amber-bg); }
+  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; object-fit: cover; object-position: top; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+  .flow div { border-radius: 12px; padding: 12px; font-size: 17px; line-height: 1.3; }
+  .ai { background: #fff3e2; border: 1px solid #f1c48c; }
+  .code { background: #e8f5ee; border: 1px solid #a9d9bd; }
+  .tag { font: 600 12px/1 "Geist Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .ai .tag { color: var(--amber); } .code .tag { color: var(--go); }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n { font: 700 24px/1.1 "Mona Sans", Arial, sans-serif; white-space: nowrap; padding-right: 14px; }
+  .todo { color: var(--info); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Problem and audience -->
+<section class="slide">
+  <div>
+    <span class="eyebrow">Landside Motors · pilot · problem and audience</span>
+    <h1>Sellers walk into a dealer<br>without knowing what lowered their offer.</h1>
+  </div>
+  <div class="cols">
+    <div style="display: grid; gap: 14px;">
+      <div class="card">
+        <h2>Who</h2>
+        <p><b>Primary:</b> Dallas-area owners selling a used car who want to understand the offer before visiting a dealer.</p>
+        <p style="margin-top: 8px;"><b>Secondary:</b> used-car buyers who want to see a car's condition before visiting.</p>
+      </div>
+      <div class="card">
+        <h2>Hypothesis we're testing</h2>
+        <p>If every price adjustment links to a photo finding and its repair estimate, sellers can explain why their offer changed, and buyers can find the same evidence on the listing.</p>
+      </div>
+    </div>
+    <div style="display: grid; gap: 22px; align-content: start;">
+      <img class="shot" src="img/listing.png" alt="Buyer listing showing the actual photo and condition findings" style="height: 3.1in;">
+      <div><p class="muted" style="font-size: 17px; margin-bottom: 8px;">Try it live (public, no login):</p><a class="big-url" href="https://landside-motors.vercel.app">landside-motors.vercel.app</a></div>
+    </div>
+  </div>
+  <div class="foot"><span>University class project, not a real dealership. Market prices are sample data.</span><a href="https://landside-motors.vercel.app">landside-motors.vercel.app</a></div>
+</section>
+
+<!-- 2 · How photo evidence drives the offer -->
+<section class="slide">
+  <div>
+    <span class="eyebrow">How photo evidence drives the offer</span>
+    <h1>Photo → finding → repair estimate → offer.</h1>
+  </div>
+  <div class="cols" style="grid-template-columns: 1.2fr 1fr;">
+    <img class="shot" src="img/report.png" alt="Seller result: estimated offer, what changed it, what still needs checking" style="height: 5.0in;">
+    <div style="display: grid; gap: 16px;">
+      <div class="flow">
+        <div class="ai"><span class="tag">AI</span>Reads 2–3 photos: what's visible on each panel</div>
+        <div class="code"><span class="tag">Code</span>Repair range from a fixed cost table</div>
+        <div class="code"><span class="tag">Code</span>Offer from comparable listings and costs</div>
+        <div class="ai"><span class="tag">AI</span>Explains in plain language; every $ is checked</div>
+      </div>
+      <ul style="font-size: 19px;">
+        <li>Each deduction opens the <b>exact photo and box</b> it came from.</li>
+        <li>Unclear evidence becomes <b>"Needs inspection"</b> and is not priced. A side that wasn't photographed is <b>never called clear</b>.</li>
+        <li>Negotiation: the AI writes the reply; <b>code decides the number</b> (max $400 per step, hidden ceiling).</li>
+        <li>Nothing is public until the <b>team approves</b>; the buyer sees the same finding on the same photo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Google Gemini (free tier) reads photos. VIN and recalls: NHTSA. Prices, limits and labels: fixed code.</span><a href="https://landside-motors.vercel.app/sell">landside-motors.vercel.app/sell</a></div>
+</section>
+
+<!-- 3 · Pilot evidence and limits -->
+<section class="slide">
+  <div>
+    <span class="eyebrow">Pilot evidence and limits</span>
+    <h1>Early evidence, honest limits.</h1>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h2>Photo review: 15 labeled cases (2 cars)</h2>
+      <table>
+        <tr><td class="n">0</td><td>false damage findings</td></tr>
+        <tr><td class="n">10 / 12</td><td>damage items found; the 2 misses were in blurred photos, which were sent to a person, not called clean</td></tr>
+        <tr><td class="n">15 / 15</td><td>price adjustments traceable to a photo and repair estimate</td></tr>
+        <tr><td class="n">2 / 2</td><td>wrong make/model entries flagged for review</td></tr>
+        <tr><td class="n">6 s</td><td>median photos-to-estimate (8 photos → 2 required)</td></tr>
+      </table>
+    </div>
+    <div style="display: grid; gap: 18px;">
+      <div class="card">
+        <h2>Pilot with 5–10 testers</h2>
+        <p class="todo">[Add completed results only: completion, photo effort, who could explain the change, who found the buyer evidence.]</p>
+      </div>
+      <div class="card">
+        <h2>Limits</h2>
+        <ul style="font-size: 18px;">
+          <li>Only 2 vehicles evaluated so far; labels set by the team.</li>
+          <li>Market prices are labeled sample data, not real listings.</li>
+          <li>Visible cosmetic condition only; mechanical issues need inspection.</li>
+          <li>The free AI tier may keep images, so the public demo uses team-approved sample cars.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Questions? Try it yourself:</span><a href="https://landside-motors.vercel.app">landside-motors.vercel.app</a></div>
+</section>
+
+</body>
+</html>
