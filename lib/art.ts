@@ -22,7 +22,7 @@ export function artPrompt(car: Pick<InventoryCar, "year" | "make" | "model" | "t
   const what = [car.year, car.make, car.model, car.trim].filter(Boolean).join(" ");
   return [
     `Studio product photograph of a ${what}${car.color ? ` in ${car.color}` : ""}${car.body ? ` (${car.body})` : ""}.`,
-    "Front three-quarter view from the front-left corner, whole car in frame, camera at headlight height.",
+    "Front three-quarter view: the car is turned about 45 degrees to the camera so the front and the whole driver's side are visible, whole car in frame, camera at headlight height. Not a straight-on front view.",
     "Plain light-grey seamless studio background, soft even studio lighting, gentle floor shadow.",
     "Correct generation, body style, trim details, wheels and paint color for that exact model year. No people, no text, no license plate characters, no watermark.",
     withReference ? "Use the reference photo only to match this car's body style, trim, wheels and color." : "",

@@ -49,7 +49,7 @@ Branch: `pilot-photo-evidence` · Preview: a Vercel preview deployment (team log
    - set `ADMIN_PASSCODE` for preview the same way
    - turn off or bypass Vercel Deployment Protection to test the preview signed out
 4. **Approve the RAV4 fixture** (license and content) and confirm the evaluation truth labels.
-5. **Promote to production:** merge, deploy with `--prod`, then reseed production with `npx tsx --env-file=.env.local scripts/seed.ts` (this rewrites live starter cars).
+5. **Release to production (owner):** from `~/landside-motors` on `pilot-photo-evidence`, run `bash scripts/release-classroom.sh`. It deploys with `--prod`, reloads the starter cars, and creates the RAV4 and CX-30 demo listings. Then in `/admin`, approve both cars, wait about 30 seconds, review each illustration, and approve it. Ask the assistant to verify signed out. The full record is in `docs/pilot/verification.md`.
 
 ## Launch materials (added)
 - `docs/pilot/pilot-kit.md`: recruiting, consent script, 5 tasks, measures and a data sheet. **No pilot results exist yet**; report completed sessions only.
