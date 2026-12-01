@@ -66,5 +66,5 @@ const photoOk = (await Promise.all(photoUrls.map((u) => fetch(BASE + u).then((r)
 check("actual photos load for the buyer", photoUrls.length > 0 && photoOk, `${photoUrls.length} photo urls`);
 check("each priced finding appears on the listing", priced.every((f) => html.includes(`finding-${f.id}`)));
 check("seller ZIP/email not on the listing", !html.includes(`ZIP ${v.car.zip}`) && !/@example|contactEmail/.test(html));
-if (art?.status === "ready") check("AI preview labeled on the listing", html.includes("Model preview") && html.includes("AI-generated illustration"));
+if (art?.status === "ready") check("AI illustration labeled on the listing", html.includes("AI-generated illustration"));
 console.log(`\n${out.filter((x) => x.ok).length}/${out.length} passed · listing ${BASE}/cars/${carId} · report ${BASE}/sell/${demo.j.id}`);

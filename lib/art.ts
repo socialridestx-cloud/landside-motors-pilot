@@ -5,7 +5,9 @@ import { gemini } from "./ai/client";
 import { get, list, readPhoto, saveAsset, update } from "./store";
 import type { ArtRecord, InventoryCar, Photo, Submission } from "./types";
 
-export const ART_MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+// Image models the key lists (checked with scripts/probe-image-models.mjs), cheapest first.
+export const ART_MODELS = process.env.GEMINI_IMAGE_MODEL ? [process.env.GEMINI_IMAGE_MODEL] : ["gemini-3.1-flash-lite-image", "gemini-2.5-flash-image", "gemini-3.1-flash-image"];
+export const ART_MODEL = ART_MODELS[0];
 const REFERENCE_ANGLES = ["front_left", "front_right", "front", "left", "right"];
 
 export function artPrompt(car: Pick<InventoryCar, "year" | "make" | "model" | "trim" | "color" | "body">, withReference: boolean) {
@@ -60,20 +62,35 @@ export async function generateArt(carId: string, opts: { force?: boolean } = {})
       const bytes = await readPhoto(ref.photo.path);
       if (bytes) parts.push({ inlineData: { mimeType: "image/jpeg", data: bytes.toString("base64") } });
     }
-    const r = await gemini().models.generateContent({ model: ART_MODEL, contents: [{ role: "user", parts }], config: { responseModalities: ["IMAGE", "TEXT"], httpOptions: { timeout: 60_000 } } });
-    const img = r.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
-    if (!img?.data) throw Object.assign(new Error("The image model returned no image."), { status: 0 });
+    // Try each image model in turn (cheapest first); quota/billing errors move on to the next one.
+    let img: { data?: string; mimeType?: string } | undefined;
+    let used = ART_MODELS[0];
+    let lastErr: unknown = null;
+    for (const model of ART_MODELS) {
+      try {
+        const r = await gemini().models.generateContent({ model, contents: [{ role: "user", parts }], config: { responseModalities: ["IMAGE", "TEXT"], httpOptions: { timeout: 60_000 } } });
+        img = r.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+        used = model;
+        if (img?.data) break;
+        lastErr = Object.assign(new Error(`${model} returned no image.`), { status: 0 });
+      } catch (e) {
+        lastErr = e;
+        const st = (e as { status?: number }).status;
+        if (!(st === 429 || st === 403 || st === 404)) break; // a real failure, not a quota/availability problem
+      }
+    }
+    if (!img?.data) throw lastErr ?? new Error("The image model returned no image.");
     const ext = img.mimeType === "image/png" ? "png" : img.mimeType === "image/webp" ? "webp" : "jpg";
     const name = await saveAsset(`art_${carId}_${Date.now().toString(36)}`, Buffer.from(img.data, "base64"), ext);
     const cur = (await get<InventoryCar>("inventory", carId))!;
-    return (await update<InventoryCar>("inventory", carId, { art: record({ status: "ready", review: "pending", url: `/api/photos/${name}`, error: null }, cur.art) })).art;
+    return (await update<InventoryCar>("inventory", carId, { art: record({ status: "ready", review: "pending", url: `/api/photos/${name}`, model: used, error: null }, cur.art) })).art;
   } catch (e) {
     const status = (e as { status?: number }).status;
     const msg = String((e as Error).message ?? e);
     const blocked = status === 429 || status === 403 || /quota|billing|permission/i.test(msg);
     const cur = (await get<InventoryCar>("inventory", carId))!;
     return (await update<InventoryCar>("inventory", carId, {
-      art: record({ status: blocked ? "blocked" : "failed", error: blocked ? `Blocked by the provider: ${ART_MODEL} has no free-tier quota on this Gemini key (HTTP ${status ?? "?"}). It needs a paid tier, which is a team decision.` : `Generation failed: ${msg.slice(0, 200)}` }, cur.art),
+      art: record({ status: blocked ? "blocked" : "failed", model: ART_MODELS.join(", "), error: blocked ? `Blocked by the provider: none of the Gemini image models (${ART_MODELS.join(", ")}) have quota on this key (HTTP ${status ?? "?"}: quota/billing). Image generation needs a paid tier, which is a team decision.` : `Generation failed: ${msg.slice(0, 200)}` }, cur.art),
     })).art;
   }
 }

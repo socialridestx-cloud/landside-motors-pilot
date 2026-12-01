@@ -31,10 +31,10 @@ describe("buyer gallery with missing media", () => {
   it("keeps the AI illustration separate and labeled, and only after team approval", () => {
     const art = { status: "ready" as const, review: "pending" as const, url: "/api/photos/art_c1.png", prompt: "", model: "m", sourceRefs: [], error: null, attempts: 1, createdAt: "", updatedAt: "" };
     const { unmount } = render(<CarGallery car={{ ...base, art }} />);
-    expect(screen.queryByText(/Model preview/)).toBeNull();
+    expect(screen.queryByText(/AI-generated illustration/)).toBeNull();
     unmount();
     render(<CarGallery car={{ ...base, art: { ...art, review: "approved" } }} />);
-    fireEvent.click(screen.getByRole("button", { name: /Model preview/ }));
+    fireEvent.click(screen.getByRole("button", { name: /AI-generated illustration/ }));
     expect(screen.getByRole("dialog").textContent).toMatch(/AI-generated illustration/);
   });
 

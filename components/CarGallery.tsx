@@ -36,7 +36,7 @@ export function CarGallery({ car }: { car: Car }) {
         <>
           <div className="gal-tabs" role="tablist" aria-label="Photos">
             {tabs.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label} ({t.n})</button>)}
-            {art && <button onClick={() => open([{ url: art.url!, caption: `AI-generated illustration of a ${car.year} ${car.make} ${car.model}. Not a photo of this car.`, badge: "AI-generated illustration" }], 0)}><span className="ai-badge">AI</span> Model preview</button>}
+            {art && <button onClick={() => open([{ url: art.url!, caption: `AI-generated illustration of a ${car.year} ${car.make} ${car.model}. Not a photo of this car.`, badge: "AI-generated illustration" }], 0)}><span className="ai-badge">AI</span> AI-generated illustration (model preview)</button>}
           </div>
           {tab === "walk" && <Walkaround frames={car.spin} alt={`${car.year} ${car.make} ${car.model}`} onOpen={(i) => open(car.spin.map((u, k) => ({ url: u, caption: `Walkaround view ${k + 1} of ${car.spin.length}` })), i)} />}
           {tab === "exterior" && (exterior.length ? (
@@ -79,7 +79,7 @@ export function CarGallery({ car }: { car: Car }) {
           )}
           {art && (
             <button className="btn btn-ghost" style={{ justifySelf: "start" }} onClick={() => open([{ url: art.url!, caption: `AI-generated illustration of a ${car.year} ${car.make} ${car.model}. Not a photo of this car.`, badge: "AI-generated illustration" }], 0)}>
-              <span className="ai-badge">AI</span> Model preview (AI-generated illustration)
+              <span className="ai-badge">AI</span> AI-generated illustration (model preview)
             </button>
           )}
           {representative[0]?.credit && <p className="small muted">{representative[0].creditUrl ? <a href={representative[0].creditUrl} target="_blank" rel="noreferrer">Photo by {representative[0].credit}</a> : `Photo by ${representative[0].credit}`}{representative[0].license ? `, ${representative[0].license}` : ""}.</p>}
