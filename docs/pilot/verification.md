@@ -48,16 +48,17 @@ Deployed by the owner with `scripts/release-classroom.sh` from commit `0a50ecd` 
 | First-time visitor runs live GenAI on the RAV4 sample | **Passed**: 3 runs. First (cold start) 18.8 s; then 6.3 s and 6.3 s. Both damage items found every time | `scripts/run-demo.mjs` |
 | A finding links to its photo and its offer adjustment | **Passed**: windshield → front photo + box → −$900; hood → same photo + box → −$1,150 (or −$600 when rated 3/5) | report `s_27639c66…` |
 | Buyer listing opens the actual photo gallery | **Passed**: RAV4 2/2 photos, 2 findings; Mazda 9/9 photos, 8-angle walkaround; no seller ZIP or email | curl + clean-profile screenshot |
-| AI illustration on the listing | **Pending team review**: generated on production for both demo cars (Cloudflare), still awaiting `/admin` → Approve art, so correctly hidden | `/api/inventory` art status |
+| AI illustration on the listing | **Passed** after team approval: in a clean, signed-out headless Chrome (no cookies), the RAV4 and Mazda listings show "AI-generated illustration (model preview)"; clicking it opens the 1024 px image full size, captioned "AI-generated illustration of a … Not a photo of this car." Hidden before approval (checked earlier). Team note: the Mazda image is head-on rather than three-quarter, and the RAV4 image has "TOYOTA" lettering on the plate; both were approved by the team and can be regenerated | `scripts/signed-out-check.mjs` |
 | Demo needs no camera, payment, admin or personal data | **Passed** | sample car path; own uploads off on the public site |
 | Saved result if the AI is down | **Passed** (route served); the provider-down trigger is tested in jsdom only | `/sell/saved-rav4` 200 |
 
 Observed variability: the AI rated the hood dent 3/5 in some runs and 4/5 in others, so the live offer is **$15,650 or $14,950**. The evidence trail is the same either way. Say "about $15,000" in class.
 
+**Classroom status: ready for class** on https://landside-motors.vercel.app (commit `0a50ecd`). Every live demo check above passed signed out. The in-person items below are still open.
+
 ## Not yet verified
 | Check | Result | Why / who |
 |---|---|---|
-| Approved illustration opens full size on production | **Unverified** | needs the owner to approve the art in `/admin` |
 | iPhone Safari photo flow (Choose photos, Take photos, denial) on a real device | **Unverified** | needs a person with an iPhone; own uploads are off on the public site, so test locally or with a pilot code |
 | Five-minute rehearsal on the classroom computer | **Unverified** | in person |
 | Stakeholder pilot (5–10 sessions) | **Not started** | `docs/pilot/pilot-kit.md` is ready; report completed sessions only |
