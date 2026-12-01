@@ -5,7 +5,7 @@
 **Environments:**
 - **Local:** `next dev` on this Mac with a file store (`LM_STORE=files`), the real Gemini key and the real Cloudflare Workers AI token.
 - **Preview:** a Vercel preview deployment of the same code (behind Vercel login, no AI keys). The URL is in the owner's Vercel dashboard.
-- **Production:** https://landside-motors.vercel.app. Still serves the **old build**. The deploy was blocked for the assistant; the owner runs `bash scripts/release-classroom.sh`.
+- **Production:** https://landside-motors.vercel.app, released by the owner at 21:35 CST (see below).
 
 Legend: **Passed** = executed and passed · **Failed** · **Unverified** = not executed (reason given).
 
@@ -38,16 +38,29 @@ Legend: **Passed** = executed and passed · **Failed** · **Unverified** = not e
 | Phone width 375 px: home, inventory, result, listing; no sideways scroll | **Passed** (emulated) | browser checks |
 | Saved demo result page (`/sell/saved-rav4`) | **Passed**: banner "Saved demo result, not a live run", actions off | browser check |
 
+## Production, signed out (https://landside-motors.vercel.app)
+Deployed by the owner with `scripts/release-classroom.sh` from commit `0a50ecd` (clean tree; public `a0ca400`) at 21:35 CST. Checked with no cookies (curl and a fresh headless Chrome profile).
+
+| Check | Result | Evidence |
+|---|---|---|
+| Serves the release build | **Passed** | new homepage title; `/sell/saved-rav4` exists only in this build; `/api/sell/config` → `{"uploads":"off","aiMode":"live","provider":"gemini"}` |
+| Homepage and core routes need no account or password | **Passed**: `/`, `/sell`, `/inventory`, `/privacy`, `/how-it-works`, `/credits`, `/vin`, `/sell/saved-rav4` all 200 | curl, signed out |
+| First-time visitor runs live GenAI on the RAV4 sample | **Passed**: 3 runs. First (cold start) 18.8 s; then 6.3 s and 6.3 s. Both damage items found every time | `scripts/run-demo.mjs` |
+| A finding links to its photo and its offer adjustment | **Passed**: windshield → front photo + box → −$900; hood → same photo + box → −$1,150 (or −$600 when rated 3/5) | report `s_27639c66…` |
+| Buyer listing opens the actual photo gallery | **Passed**: RAV4 2/2 photos, 2 findings; Mazda 9/9 photos, 8-angle walkaround; no seller ZIP or email | curl + clean-profile screenshot |
+| AI illustration on the listing | **Pending team review**: generated on production for both demo cars (Cloudflare), still awaiting `/admin` → Approve art, so correctly hidden | `/api/inventory` art status |
+| Demo needs no camera, payment, admin or personal data | **Passed** | sample car path; own uploads off on the public site |
+| Saved result if the AI is down | **Passed** (route served); the provider-down trigger is tested in jsdom only | `/sell/saved-rav4` 200 |
+
+Observed variability: the AI rated the hood dent 3/5 in some runs and 4/5 in others, so the live offer is **$15,650 or $14,950**. The evidence trail is the same either way. Say "about $15,000" in class.
+
 ## Not yet verified
 | Check | Result | Why / who |
 |---|---|---|
-| Production serves the release commit; homepage and core routes open signed out | **Unverified** | the deploy needs the owner (`bash scripts/release-classroom.sh`) |
-| First-time visitor runs live GenAI on the RAV4 fixture on production | **Unverified** | after the deploy; the assistant then runs it signed out |
-| Approved RAV4/Mazda listing and illustration open on production | **Unverified** | needs the owner's `/admin` approvals (team passcode) |
-| iPhone Safari photo flow (Choose photos, Take photos, denial) on a real device | **Unverified** | needs a person with an iPhone; emulation and jsdom only so far |
+| Approved illustration opens full size on production | **Unverified** | needs the owner to approve the art in `/admin` |
+| iPhone Safari photo flow (Choose photos, Take photos, denial) on a real device | **Unverified** | needs a person with an iPhone; own uploads are off on the public site, so test locally or with a pilot code |
 | Five-minute rehearsal on the classroom computer | **Unverified** | in person |
 | Stakeholder pilot (5–10 sessions) | **Not started** | `docs/pilot/pilot-kit.md` is ready; report completed sessions only |
-| Preview signed out | **Unverified** | Vercel Deployment Protection (302 to login); the preview also has no AI keys |
 
 ## Is the core differentiator demonstrable?
 **Yes, on the fixture, locally.** From the result page a viewer can:

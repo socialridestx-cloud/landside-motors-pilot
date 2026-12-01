@@ -20,7 +20,7 @@ In class nobody needs admin access, a camera, payment or personal data, and no i
 | 0:00–0:30 | Speaker 1 | Slide 1 | Sellers walk into a dealer without knowing what lowered their offer. Our pilot shows each visible finding, its repair estimate, and how it changes the offer. Buyers then see the same evidence. It's a hypothesis we're testing. |
 | 0:30–0:50 | Speaker 1 | Slide 2 | AI reads the photos and explains. Code sets every dollar: VIN lookup, comparable listings, repair table, negotiation limits. Market prices are labeled sample data. |
 | 0:50–1:10 | Speaker 2 | Site → **Sell my car** → **Damaged 2017 RAV4** | A real damaged car (licensed photos, plate blurred). Two photos: the quick path. Nothing uploads until Analyze. |
-| 1:10–1:30 | Speaker 2 | **Analyze photos** (about 8–14 s) | Google Gemini reviews the photos live. |
+| 1:10–1:30 | Speaker 2 | **Analyze photos** (about 6 s warm; the first run of the day can take ~20 s, so do the warm-up) | Google Gemini reviews the photos live. The offer shows about $15,000 (the AI rates the hood dent 3 or 4 out of 5). |
 | 1:30–2:40 | Speaker 2 | Result: **1 · Estimated offer** → **2 · What changed it** → click the windshield thumbnail | The estimate first. Then each deduction is a repair estimate tied to the exact photo and box. **3 · Still needs checking**: the rear wasn't photographed, so it's marked, not assumed clear. |
 | 2:40–3:30 | Speaker 3 | RAV4 listing tab → **Condition** → open the windshield finding full size | After team approval, the buyer sees the same finding on the same photo. Seller ZIP and email never appear. |
 | 3:30–3:50 | Speaker 3 | **AI-generated illustration** button | A labeled studio illustration, generated free with Cloudflare from the car's description only. It's not a photo of this car; the real photos come first. |
@@ -40,4 +40,4 @@ In class nobody needs admin access, a camera, payment or personal data, and no i
 
 **Rehearsal status:**
 - A five-minute run on the classroom computer is **pending (in person)**.
-- The rehearsal used for timing was local: RAV4 analysis 7.7–14.5 s; listing and illustration open instantly.
+- Timing on the live site: RAV4 analysis 6.3 s warm, 18.8 s on a cold start. The listing and illustration open instantly.
