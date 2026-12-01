@@ -26,8 +26,11 @@ export function OfferView({ id }: { id: string }) {
   const [emailSaved, setEmailSaved] = useState(false);
   const chatRef = useRef<HTMLDivElement>(null);
 
+  // "saved-<fixture>" is a labeled copy of an earlier live run, used only when the AI provider is down.
+  const savedMode = id.startsWith("saved-");
   useEffect(() => {
-    fetch(`/api/sell/report/${id}`).then(async (r) => (r.ok ? setV(await r.json()) : setErr("We couldn't find this report.")));
+    const url = id.startsWith("saved-") ? `/demo/${id.slice(6)}/saved-report.json` : `/api/sell/report/${id}`;
+    fetch(url).then(async (r) => (r.ok ? setV(await r.json()) : setErr("We couldn't find this report.")));
   }, [id]);
   useEffect(() => { chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight, behavior: "smooth" }); }, [v?.turns.length]);
 
@@ -37,7 +40,8 @@ export function OfferView({ id }: { id: string }) {
 
   const o = v.offer;
   const b = v.breakdown;
-  const open = o && ["pending", "countered"].includes(o.status) && new Date(o.expiresAt) > new Date();
+  const open = !savedMode && o && ["pending", "countered"].includes(o.status) && new Date(o.expiresAt) > new Date();
+  const saved = (v as SellerView & { saved?: { capturedAt: string; note: string } }).saved;
   const sample = v.comps.some((c) => c.isSample);
   const expires = o ? new Date(o.expiresAt).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
   const photoById = new Map(v.photos.map((p) => [p.id, p]));
@@ -101,6 +105,11 @@ export function OfferView({ id }: { id: string }) {
   return (
     <div className="wrap">
       <div className="page-head" style={{ paddingBottom: 18 }}>
+        {savedMode && saved && (
+          <div className="notice warn" role="note" style={{ marginBottom: 12 }}>
+            <b>Saved demo result, not a live run.</b> {saved.note} Captured {saved.capturedAt}. Buttons are turned off. <Link href="/sell" className="link-btn">Try the live review again</Link>
+          </div>
+        )}
         <span className="eyebrow">Your estimate</span>
         <div className="row" style={{ alignItems: "center" }}>
           <h1>{carName(v.car) || "Your car"}</h1>
@@ -149,6 +158,7 @@ export function OfferView({ id }: { id: string }) {
               {o.status === "accepted" && v.listingStatus === "review" && <div className="notice small">Our team reviews every car before it goes public. Once approved, buyers see these photos and findings on the listing. Your ZIP, email and offer history stay private.</div>}
               {o.status === "accepted" && v.inventoryId && v.listingStatus && v.listingStatus !== "review" && <div className="notice small">Listed. <Link href={`/cars/${v.inventoryId}`} className="link-btn">See what buyers see →</Link></div>}
               {open && <button className="link-btn small" style={{ justifySelf: "start" }} onClick={() => act("human")}>Talk to a person instead</button>}
+              {savedMode && <p className="small muted">Saved copy: accept, counter and decline are off.</p>}
             </>
           ) : (
             <>
@@ -214,7 +224,7 @@ export function OfferView({ id }: { id: string }) {
           <span className="spacer" />
           {v.grade && <span className="pill">Grade {v.grade}: {v.gradeExplanation}</span>}
         </div>
-        <PhotoPins photos={v.photos} findings={v.findings} selected={sel ?? v.findings[0]?.id ?? null} onSelect={setSel} flagged={v.flags} onFlag={flag} onOpen={openPhoto} />
+        <PhotoPins photos={v.photos} findings={v.findings} selected={sel ?? v.findings[0]?.id ?? null} onSelect={setSel} flagged={v.flags} onFlag={savedMode ? undefined : flag} onOpen={openPhoto} />
         <p className="small muted">Findings come from the AI photo review ({v.aiMode === "live" ? "Google Gemini" : "off"}); repair estimates come from our fixed cost table, never from the AI.</p>
       </section>
 
@@ -281,7 +291,7 @@ export function OfferView({ id }: { id: string }) {
 
       {o && ["accepted", "declined"].includes(o.status) && <Feedback flow="sell" />}
 
-      <section className="row small" style={{ marginTop: 20, gap: 16, alignItems: "center" }}>
+      {!savedMode && <section className="row small" style={{ marginTop: 20, gap: 16, alignItems: "center" }}>
         {!v.hasEmail && !emailSaved ? (
           <form className="row" onSubmit={saveEmail} style={{ gap: 8 }}>
             <label htmlFor="report-email" className="muted">Want this report by email? (optional)</label>
@@ -295,7 +305,7 @@ export function OfferView({ id }: { id: string }) {
             ? <button className="link-btn small" onClick={() => setConfirmDelete(true)}>Delete my photos and data</button>
             : <><span>This permanently removes your photos, report, offer and messages from our site. It can&apos;t be undone.</span><button className="btn btn-danger btn-sm" disabled={busy} onClick={deleteMine}>Delete everything</button><button className="btn btn-ghost btn-sm" onClick={() => setConfirmDelete(false)}>Cancel</button></>
         )}
-      </section>
+      </section>}
       <p className="small muted" style={{ marginTop: 16 }}>An estimate, not an appraisal. Photos can&apos;t show mechanical condition; the price is confirmed at an in-person inspection.</p>
 
       {lb && <Lightbox items={lb.items} start={lb.start} title={carName(v.car) || "Photos"} onClose={() => setLb(null)} />}

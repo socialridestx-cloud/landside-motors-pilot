@@ -1,0 +1,391 @@
+{
+ "id": "saved-rav4",
+ "status": "offered",
+ "aiMode": "live",
+ "car": {
+  "year": 2017,
+  "make": "Toyota",
+  "model": "RAV4",
+  "trim": "Hybrid",
+  "miles": 61000,
+  "zip": "75235",
+  "color": "blue"
+ },
+ "vin": null,
+ "visionId": {
+  "make": "Toyota",
+  "model": "RAV4",
+  "year_min": 2016,
+  "year_max": 2018,
+  "body_type": "crossover",
+  "likely_trim": "Hybrid",
+  "trim_confidence": 0.85,
+  "color": "blue",
+  "visible_vin": null,
+  "odometer": null,
+  "confidence": 0.98,
+  "needs_user_confirmation": false,
+  "evidence": [
+   {
+    "photo_id": "p_a73c4bb51bc54484",
+    "cue": "Toyota badge, grille and headlight styling characteristic of the facelifted fourth-generation RAV4."
+   },
+   {
+    "photo_id": "p_d6f957b3ca3243cd",
+    "cue": "Hybrid badge on front fender and crossover body lines."
+   }
+  ]
+ },
+ "idCheck": {
+  "matchesVin": null,
+  "mismatches": [],
+  "notes": [
+   "No VIN given, so specs come from the photos and your details. Adding the VIN makes the offer more accurate."
+  ]
+ },
+ "recalls": [
+  {
+   "campaign": "19V503000",
+   "component": "EQUIPMENT:OTHER:LABELS",
+   "summary": "Southeast Toyota Distributors, LLC (SET) is recalling certain 2017-2019 Toyota Camry, Corolla, Rav4, Sienna, and Yaris iA vehicles equipped with factory-installed floor mats.  The load carrying capacity modification label may be incorrect.  As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard (FMVSS) number 110, \"Tire Selection and Rims.\"",
+   "remedy": "SET will notify owners and provide a corrected label for placement over the inaccurate label, free of charge.  The recall began August 23, 2019.  Owners may contact Toyota customer service at 1-888-270-9371.  SET's number for this recall is SET19A.",
+   "reportDate": "28/06/2019"
+  },
+  {
+   "campaign": "17V295000",
+   "component": "TIRES:TEMPORARY/EMERGENCY SPARE TIRE",
+   "summary": "Gulf States Toyota, Inc. (Gulf States) is recalling certain 2017 4Runner , 86, Avalon, Camry, Camry Hybrid, Corolla, Corolla iM, Highlander, Highlander Hybrid, Prius, Prius C, RAV4, RAV4 Hybrid, Sienna  and Yaris vehicles.  The spare tire air pressure was not adjusted to the proper pressure as stated on the Tire Pressure Label.",
+   "remedy": "Gulf States will notify owners, and dealers will inspect the spare tires, adjusting their pressure as necessary, free of charge.  The recall began June 15, 2017.  Owners may contact Gulf States customer service at 1-800-444-1074.  Toyota's number for this recall is 17R2.",
+   "reportDate": "02/05/2017"
+  },
+  {
+   "campaign": "23V734000",
+   "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY",
+   "summary": "Toyota Motor Engineering & Manufacturing (Toyota) is recalling certain 2013-2018 RAV4 vehicles.  Certain replacement 12-volt batteries may not fit properly in the battery tray, allowing the battery to move and contact the hold-down bracket, possibly causing a short circuit.",
+   "remedy": "Dealers will replace the battery clamp sub-assembly, battery tray, and positive terminal cover, free of charge.  Owner letters were mailed December 27, 2024, to 2013-2014 RAV4 owners.  Additional owner notification letters will be mailed in phases, phase 2 will begin on May 14, 2025, and phase 3 in late July 2025.  Owners may contact Toyota's customer service at 1-800-331-4331.  Toyota's numbers for this recall are 23TB13 and 23TA13.",
+   "reportDate": "01/11/2023"
+  }
+ ],
+ "history": {
+  "source": "Sample history (demo data)",
+  "isSample": true,
+  "owners": 1,
+  "accidents": 0,
+  "titleBrand": null,
+  "lastOdometer": null
+ },
+ "grade": "D",
+ "gradeExplanation": "2 items found; the most serious is crack on the windshield. Not photographed: rear.",
+ "photos": [
+  {
+   "id": "p_a73c4bb51bc54484",
+   "angle": "front",
+   "url": "/demo/rav4/front.jpg",
+   "quality": {
+    "usable": true,
+    "issues": []
+   },
+   "analyzed": true
+  },
+  {
+   "id": "p_d6f957b3ca3243cd",
+   "angle": "front_right",
+   "url": "/demo/rav4/front_right.jpg",
+   "quality": {
+    "usable": true,
+    "issues": []
+   },
+   "analyzed": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "f_684406ccab964ff7",
+   "photoId": "p_a73c4bb51bc54484",
+   "panel": "windshield",
+   "damageType": "crack",
+   "severity": 5,
+   "size": "large_gt_6in",
+   "confidence": 1,
+   "bbox": {
+    "x": 0.279,
+    "y": 0.143,
+    "w": 0.31,
+    "h": 0.191
+   },
+   "description": "The windshield is severely cracked and shattered across a large area.",
+   "verifyInPerson": false,
+   "reconLow": 600,
+   "reconHigh": 1200,
+   "status": "confirmed",
+   "uncertainty": null
+  },
+  {
+   "id": "f_4023aa8c8c1e4c65",
+   "photoId": "p_a73c4bb51bc54484",
+   "panel": "hood",
+   "damageType": "dent",
+   "severity": 3,
+   "size": "medium_2_6in",
+   "confidence": 1,
+   "bbox": {
+    "x": 0.418,
+    "y": 0.368,
+    "w": 0.348,
+    "h": 0.116
+   },
+   "description": "There is a significant dent and deformation on the hood.",
+   "verifyInPerson": false,
+   "reconLow": 400,
+   "reconHigh": 800,
+   "status": "confirmed",
+   "uncertainty": null
+  }
+ ],
+ "coverage": {
+  "seen": [
+   "front",
+   "left",
+   "right"
+  ],
+  "unseen": [
+   "rear"
+  ],
+  "adequate": false,
+  "unusablePhotos": []
+ },
+ "inspectionItems": [],
+ "unseenAllowance": 400,
+ "compsMeta": {
+  "source": "Sample comparable listings generated for this demo (not real ads)",
+  "isSample": true,
+  "retrievedAt": "2026-12-01",
+  "radiusMi": 75,
+  "priceType": "asking",
+  "exact": 6,
+  "broadened": 0,
+  "droppedDuplicates": 0,
+  "droppedStale": 0
+ },
+ "assumptions": [
+  {
+   "label": "Listing-to-sale discount",
+   "value": "4% below the typical asking price"
+  },
+  {
+   "label": "Repair estimates",
+   "value": "Typical Dallas\u2013Fort Worth independent-shop price ranges by damage type, severity and panel (team estimate, not quotes); we use the middle of the range"
+  },
+  {
+   "label": "Repair buffer",
+   "value": "+20% on found repairs, plus $450 standard reconditioning (detail, inspection, oil)"
+  },
+  {
+   "label": "Holding cost",
+   "value": "30 days \u00d7 $22/day = $660"
+  },
+  {
+   "label": "Fees",
+   "value": "$400 (pickup, title, listing, payment processing)"
+  },
+  {
+   "label": "Dealer margin",
+   "value": "8% of the expected sale price on the first offer"
+  },
+  {
+   "label": "Areas not photographed",
+   "value": "Up to $400 per unseen side may come off at inspection if it has damage"
+  }
+ ],
+ "flags": [],
+ "fixture": "rav4",
+ "photoPath": "short",
+ "hasEmail": false,
+ "breakdown": {
+  "marketMedian": 21475,
+  "marketRange": [
+   20835,
+   21520
+  ],
+  "listToSaleNote": "Listings usually sell a little below their asking price",
+  "expectedSale": 20616,
+  "recon": [
+   {
+    "label": "crack, windshield",
+    "amount": 900
+   },
+   {
+    "label": "dent, hood",
+    "amount": 600
+   }
+  ],
+  "reconBase": 750,
+  "reconTotal": 2250,
+  "resaleCostsAndSpread": 2709,
+  "rounding": -7,
+  "offer": 15650,
+  "compsCount": 6
+ },
+ "comps": [
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 68700,
+   "listPrice": 20305,
+   "adjustedPrice": 21075,
+   "distanceMi": 52,
+   "daysOnMarket": 47,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  },
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 64800,
+   "listPrice": 21095,
+   "adjustedPrice": 21475,
+   "distanceMi": 50,
+   "daysOnMarket": 16,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  },
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 60700,
+   "listPrice": 20660,
+   "adjustedPrice": 20630,
+   "distanceMi": 51,
+   "daysOnMarket": 20,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  },
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 55300,
+   "listPrice": 22105,
+   "adjustedPrice": 21535,
+   "distanceMi": 59,
+   "daysOnMarket": 19,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  },
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 68600,
+   "listPrice": 20890,
+   "adjustedPrice": 21650,
+   "distanceMi": 9,
+   "daysOnMarket": 45,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  },
+  {
+   "source": "Sample comps (demo data)",
+   "url": null,
+   "year": 2017,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid",
+   "miles": 55300,
+   "listPrice": 21325,
+   "adjustedPrice": 20755,
+   "distanceMi": 13,
+   "daysOnMarket": 26,
+   "isSample": true,
+   "priceType": "asking",
+   "observedAt": "2026-12-01",
+   "match": "exact"
+  }
+ ],
+ "reviewReasons": [],
+ "explanation": {
+  "headline": "Here is your cash offer for your vehicle",
+  "summary": "We looked at 6 similar cars currently for sale to find a fair market value for your vehicle. Since these are sample listings, we used that data to estimate a starting price of $20,616. Our instant offer of $15,650 is lower than the retail price because we have to account for the costs of getting the car ready for its next owner, including repairs and cleaning. We also factor in the time and risk involved in holding the car until it sells, as well as the convenience of a fast, guaranteed sale for you. This offer is confirmed at pickup.",
+  "factors": [
+   {
+    "label": "Expected sale price",
+    "effect_usd": 20616,
+    "reason": "This is the starting point based on the current market value of similar cars."
+   },
+   {
+    "label": "Repair: crack, windshield",
+    "effect_usd": -900,
+    "reason": "We need to fix the crack in your windshield to make the car safe and ready for sale."
+   },
+   {
+    "label": "Repair: dent, hood",
+    "effect_usd": -600,
+    "reason": "This amount covers the cost of repairing the dent on your hood."
+   },
+   {
+    "label": "Standard reconditioning (detail, inspection, oil)",
+    "effect_usd": -750,
+    "reason": "We perform a full inspection, oil change, and deep cleaning to prepare the car for its next owner."
+   },
+   {
+    "label": "Resale costs and dealer spread",
+    "effect_usd": -2709,
+    "reason": "This covers the costs of holding the car, marketing it, and managing the risks of resale."
+   },
+   {
+    "label": "Rounding",
+    "effect_usd": -7,
+    "reason": "This small adjustment is made to finalize the offer amount."
+   }
+  ]
+ },
+ "offer": {
+  "id": "saved",
+  "amount": 15650,
+  "initialAmount": 15650,
+  "status": "pending",
+  "round": 0,
+  "expiresAt": "2026-12-08T03:17:26.792Z",
+  "acceptedAmount": null
+ },
+ "turns": [],
+ "inventoryId": null,
+ "listingStatus": null,
+ "isDemo": true,
+ "saved": {
+  "capturedAt": "2026-11-30",
+  "note": "Saved copy of a live Gemini photo review of the RAV4 sample car, captured locally during rehearsal. Shown only when the live AI review is unavailable.",
+  "findings": [
+   "crack/windshield",
+   "dent/hood"
+  ]
+ }
+}

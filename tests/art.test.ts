@@ -146,3 +146,20 @@ describe("Cloudflare Workers AI provider (free plan)", () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe("no unintended duplicates", () => {
+  it("approving the same car twice generates one illustration", async () => {
+    vi.unstubAllEnvs();
+    provider.generateContent.mockReset().mockResolvedValue({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "image/png", data: PNG_1PX } }] } }] });
+    const car = await reviewCar();
+    const { POST: approve } = await import("../app/api/admin/approve/route");
+    const first = await approve(post({ carId: car.id }));
+    const second = await approve(post({ carId: car.id }));
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(404); // already listed: nothing new is queued
+    await runAfter();
+    const { generateArt } = await import("../lib/art");
+    await generateArt(car.id); // a retry after success reuses the stored image
+    expect(provider.generateContent).toHaveBeenCalledTimes(1);
+  });
+});

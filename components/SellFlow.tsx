@@ -11,6 +11,9 @@ type Config = { uploads: "open" | "code" | "off"; aiMode: "live" | "offline"; pr
 type Fixture = { id: "rav4" | "cx30"; label: string; note: string; details: Record<string, string>; credit?: { by: string; license: string; url: string }; photos: { angle: AngleId; file: string }[] };
 
 const FIXTURE_IDS = ["rav4", "cx30"] as const;
+/** Sample cars with a saved, clearly labeled result to fall back on when the AI provider is down. */
+const SAVED_RESULTS: string[] = ["rav4"];
+const FORM_KEY = "lm-sell-form";
 const label = (a: AngleId | "") => ANGLES.find((x) => x.id === a)?.label ?? "Pick a view";
 const SHORT_VIEWS: AngleId[] = ["front_left", "front_right", "rear_left", "rear_right", "front", "rear", "left", "right", "damage_1", "damage_2", "interior_front", "dashboard"];
 const MAX_PHOTOS = 16;
@@ -73,12 +76,23 @@ export function SellFlow() {
   const [camera, setCamera] = useState<"closed" | "explain" | "starting" | "live" | "error">("closed");
   const [camErr, setCamErr] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [providerDown, setProviderDown] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
   const busy = useRef(false);
   const picker = useRef<HTMLInputElement>(null);
   const replaceKey = useRef<string | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
+
+  // Keep typed entries (never photos) if the seller goes back or retries. Per tab, cleared when the tab closes.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(FORM_KEY) ?? "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from browser storage on mount
+      if (saved && typeof saved === "object") setForm((f) => ({ ...f, ...saved }));
+    } catch { /* storage unavailable: start empty */ }
+  }, []);
+  useEffect(() => { try { if (!fixture) sessionStorage.setItem(FORM_KEY, JSON.stringify(form)); } catch { /* ignore */ } }, [form, fixture]);
 
   // Only metadata: whether own-photo uploads are allowed and which AI provider receives them.
   useEffect(() => { fetch("/api/sell/config").then((r) => r.json()).then(setCfg).catch(() => setCfg({ uploads: "off", aiMode: "offline", provider: null, visionModel: null })); }, []);
@@ -256,6 +270,8 @@ export function SellFlow() {
           if (r.ok) ok++;
         }
         upd("analyze", ok ? { state: "ok", note: "Reviewed in smaller batches" } : { state: "warn", note: "The AI review didn't run; a person will review the photos" });
+        // For a sample car, an estimate without the photo review would be misleading: stop and offer the saved result.
+        if (!ok && fixture) throw Object.assign(new Error("The AI photo review (Google Gemini) isn't responding right now."), { providerDown: true });
       }
       upd("final", { state: "run" });
       const fr = await fetch("/api/sell/finalize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ submissionId: sid }) });
@@ -265,6 +281,7 @@ export function SellFlow() {
       router.push(`/sell/${sid}`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setProviderDown(!!fixture);
       setSteps((s) => s.map((x) => (x.state === "run" ? { ...x, state: "err" } : x)));
       busy.current = false;
     }
@@ -494,7 +511,12 @@ export function SellFlow() {
         </div>
         {err && (
           <div className="notice err">
-            {err} <button className="link-btn" onClick={() => { busy.current = false; setStage("photos"); }}>Go back and try again</button>
+            {err} <button className="link-btn" onClick={() => { busy.current = false; setProviderDown(false); setStage("photos"); }}>Go back and try again</button>
+            {providerDown && fixture && SAVED_RESULTS.includes(fixture.id) && (
+              <span style={{ display: "block", marginTop: 8 }}>
+                Or <a className="link-btn" href={`/sell/saved-${fixture.id}`}>open the saved demo result</a>. It&apos;s a labeled copy of an earlier run, not a live result.
+              </span>
+            )}
           </div>
         )}
       </div>
